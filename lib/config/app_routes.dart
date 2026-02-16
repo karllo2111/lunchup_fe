@@ -12,6 +12,11 @@ import '../features/admin/order_page.dart';
 import '../features/admin/order_detail_page.dart';
 import '../features/admin/profile_page.dart';
 
+// User pages
+import '../features/user/product_detail_page.dart';
+import '../features/user/payment_page.dart';
+import '../features/user/user_order_detail_page.dart';
+
 class AppRoutes {
   static const splash = '/';
   static const home = '/home';
@@ -25,6 +30,11 @@ class AppRoutes {
   static const orderDetail = '/order-detail';
   static const profile = '/profile';
 
+  // User specific routes
+  static const userProductDetail = '/user-product-detail';
+  static const userPayment = '/user-payment';
+  static const userOrderDetail = '/user-order-detail';
+
   static Map<String, WidgetBuilder> routes = {
     splash: (_) => const SplashPage(),
     home: (_) => const HomePage(),
@@ -37,5 +47,10 @@ class AppRoutes {
     profile: (_) => const ProfilePage(),
     user: (_) => const UserDashboard(),
     courier: (_) => const CourierDashboard(),
+
+    // User routes
+    userProductDetail: (_) => const ProductDetailPage(),
+    userPayment: (_) => const PaymentPage(),
+    userOrderDetail: (_) => const UserOrderDetailPage(),
   };
 }

@@ -48,7 +48,11 @@ class AuthService {
 
   /// LOGOUT
   static Future<void> logout() async {
-    await DioClient.client.post('/auth/logout');
+    try {
+      await DioClient.client.post('/auth/logout');
+    } catch (_) {
+      // Ignore API errors (e.g. 401) and force clear local storage
+    }
     await TokenStorage.clearAll();
   }
 

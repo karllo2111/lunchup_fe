@@ -13,7 +13,7 @@ class Order {
   final String? completedAt;
   final String createdAt;
   final String updatedAt;
-  final OrderUser user;
+  final OrderUser? user;
   final OrderUser? jastiper;
 
   Order({
@@ -31,7 +31,7 @@ class Order {
     this.completedAt,
     required this.createdAt,
     required this.updatedAt,
-    required this.user,
+    this.user,
     this.jastiper,
   });
 
@@ -51,7 +51,7 @@ class Order {
       completedAt: json['completed_at'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
-      user: OrderUser.fromJson(json['user']),
+      user: json['user'] != null ? OrderUser.fromJson(json['user']) : null,
       jastiper: json['jastiper'] != null
           ? OrderUser.fromJson(json['jastiper'])
           : null,

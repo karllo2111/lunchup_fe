@@ -62,4 +62,16 @@ class ProductService {
       throw Exception('Gagal menghapus produk');
     }
   }
+
+  /// GET PRODUCT DETAIL
+  static Future<Product> getProduct(int id) async {
+    final res = await DioClient.client.get('/products/$id');
+    final data = res.data;
+
+    if (data['success'] != true) {
+      throw Exception('Gagal memuat produk');
+    }
+
+    return Product.fromJson(data['data']);
+  }
 }

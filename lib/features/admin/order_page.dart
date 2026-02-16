@@ -59,7 +59,7 @@ class _OrderPageState extends State<OrderPage> {
     } else {
       _filtered = _allOrders.where((o) {
         return o.orderCode.toLowerCase().contains(q) ||
-            o.user.username.toLowerCase().contains(q) ||
+            (o.user?.username.toLowerCase().contains(q) ?? false) ||
             o.status.toLowerCase().contains(q);
       }).toList();
     }
@@ -224,7 +224,7 @@ class _OrderPageState extends State<OrderPage> {
                     children: [
                       Flexible(
                         child: Text(
-                          o.user.username,
+                          o.user?.username ?? "-",
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 15,
