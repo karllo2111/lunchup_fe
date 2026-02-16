@@ -9,6 +9,8 @@ import '../features/user/user_dashboard.dart';
 import '../features/courier/courier_dashboard.dart';
 import '../features/admin/menu_page.dart';
 import '../features/admin/order_page.dart';
+import '../features/admin/order_detail_page.dart';
+import '../features/admin/profile_page.dart';
 
 class AppRoutes {
   static const splash = '/';
@@ -20,6 +22,8 @@ class AppRoutes {
   static const courier = '/courier';
   static const menu = '/menu';
   static const orders = '/orders';
+  static const orderDetail = '/order-detail';
+  static const profile = '/profile';
 
   static Map<String, WidgetBuilder> routes = {
     splash: (_) => const SplashPage(),
@@ -29,6 +33,8 @@ class AppRoutes {
     admin: (_) => const AdminDashboard(),
     menu: (_) => const MenuPage(),
     orders: (_) => const OrderPage(),
+    orderDetail: (_) => const OrderDetailPage(),
+    profile: (_) => const ProfilePage(),
     user: (_) => const UserDashboard(),
     courier: (_) => const CourierDashboard(),
   };

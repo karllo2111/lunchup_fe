@@ -78,7 +78,10 @@ class _AdminDashboardState extends State<AdminDashboard> {
                       /// STATS ROW 1
                       Row(
                         children: [
-                          _statCard("Total Produk", data.totalProducts.toString()),
+                          _statCard(
+                            "Total Produk",
+                            data.totalProducts.toString(),
+                          ),
                           const SizedBox(width: 10),
                           _statCard("Low Stock", data.lowStock.toString()),
                         ],
@@ -98,7 +101,10 @@ class _AdminDashboardState extends State<AdminDashboard> {
                       /// STATS ROW 3
                       Row(
                         children: [
-                          _statCard("Completed", data.completedOrders.toString()),
+                          _statCard(
+                            "Completed",
+                            data.completedOrders.toString(),
+                          ),
                           const SizedBox(width: 10),
                           _statCard("Net Revenue", rupiah(data.revenueNet)),
                         ],
@@ -139,7 +145,10 @@ class _AdminDashboardState extends State<AdminDashboard> {
                     children: [
                       const Text(
                         "Pesanan Terbaru",
-                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
                       ),
                       const SizedBox(height: 12),
 
@@ -156,7 +165,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
                             children: [
                               /// row username + code
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     o.username,
@@ -176,7 +186,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
 
                               /// row total + status
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
                                     rupiah(o.total),
@@ -191,7 +202,9 @@ class _AdminDashboardState extends State<AdminDashboard> {
                                       vertical: 5,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: statusColor(o.status).withOpacity(.15),
+                                      color: statusColor(
+                                        o.status,
+                                      ).withOpacity(.15),
                                       borderRadius: BorderRadius.circular(20),
                                     ),
                                     child: Text(
@@ -203,7 +216,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
                                     ),
                                   ),
                                 ],
-                              )
+                              ),
                             ],
                           ),
                         );
@@ -225,7 +238,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
         unselectedItemColor: Colors.black54,
         onTap: (i) {
           if (i == 1) Navigator.pushNamed(context, "/menu");
-          if (i == 2) Navigator.pushNamed(context, "/orders");
+          if (i == 2) Navigator.pushNamed(context, "/profile");
         },
         items: const [
           BottomNavigationBarItem(
@@ -240,8 +253,8 @@ class _AdminDashboardState extends State<AdminDashboard> {
           ),
           BottomNavigationBarItem(
             backgroundColor: Colors.orange,
-            icon: Icon(Icons.receipt_long),
-            label: "Pesanan",
+            icon: Icon(Icons.person),
+            label: "Profile",
           ),
         ],
       ),
@@ -263,10 +276,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
             const SizedBox(height: 6),
             Text(
               value,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
           ],
         ),

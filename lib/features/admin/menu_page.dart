@@ -11,6 +11,9 @@ class MenuPage extends StatefulWidget {
 
 class _MenuPageState extends State<MenuPage> {
   late Future<List<Product>> future;
+  final _searchCtrl = TextEditingController();
+  List<Product> _allProducts = [];
+  List<Product> _filtered = [];
 
   @override
   void initState() {
@@ -18,10 +21,28 @@ class _MenuPageState extends State<MenuPage> {
     future = ProductService.getProducts();
   }
 
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
   void refresh() {
     setState(() {
       future = ProductService.getProducts();
     });
+  }
+
+  void _applyFilter() {
+    final q = _searchCtrl.text.toLowerCase();
+    if (q.isEmpty) {
+      _filtered = _allProducts;
+    } else {
+      _filtered = _allProducts.where((p) {
+        return p.name.toLowerCase().contains(q) ||
+            p.category.toLowerCase().contains(q);
+      }).toList();
+    }
   }
 
   void _showSnackBar(String message, {bool isError = false}) {
@@ -207,7 +228,11 @@ class _MenuPageState extends State<MenuPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Menu Admin")),
+      appBar: AppBar(
+        title: const Text("Menu Admin"),
+        backgroundColor: Colors.orange,
+        foregroundColor: Colors.white,
+      ),
       floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.orange,
         onPressed: () => openForm(),
@@ -251,40 +276,78 @@ class _MenuPageState extends State<MenuPage> {
             );
           }
 
-          final data = snap.data!;
+          _allProducts = snap.data!;
+          _applyFilter();
 
-          if (data.isEmpty) {
+          if (_allProducts.isEmpty) {
             return const Center(
               child: Text("Belum ada menu. Tap + untuk menambah."),
             );
           }
 
-          return ListView.builder(
-            itemCount: data.length,
-            itemBuilder: (_, i) {
-              final p = data[i];
-
-              return Card(
-                margin: const EdgeInsets.all(10),
-                child: ListTile(
-                  title: Text(p.name),
-                  subtitle: Text("Rp ${p.price} | Stock ${p.stock}"),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.edit, color: Colors.blue),
-                        onPressed: () => openForm(product: p),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.delete, color: Colors.red),
-                        onPressed: () => _confirmDelete(p),
-                      ),
-                    ],
+          return Column(
+            children: [
+              /// SEARCH BAR
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                child: TextField(
+                  controller: _searchCtrl,
+                  decoration: InputDecoration(
+                    hintText: "Cari menu...",
+                    prefixIcon: const Icon(Icons.search),
+                    filled: true,
+                    fillColor: Colors.grey.shade100,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: BorderSide.none,
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 0),
                   ),
+                  onChanged: (_) => setState(() {}),
                 ),
-              );
-            },
+              ),
+
+              /// LIST
+              Expanded(
+                child: _filtered.isEmpty
+                    ? const Center(child: Text("Tidak ditemukan."))
+                    : ListView.builder(
+                        itemCount: _filtered.length,
+                        itemBuilder: (_, i) {
+                          final p = _filtered[i];
+
+                          return Card(
+                            margin: const EdgeInsets.all(10),
+                            child: ListTile(
+                              title: Text(p.name),
+                              subtitle: Text(
+                                "Rp ${p.price} | Stock ${p.stock}",
+                              ),
+                              trailing: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  IconButton(
+                                    icon: const Icon(
+                                      Icons.edit,
+                                      color: Colors.blue,
+                                    ),
+                                    onPressed: () => openForm(product: p),
+                                  ),
+                                  IconButton(
+                                    icon: const Icon(
+                                      Icons.delete,
+                                      color: Colors.red,
+                                    ),
+                                    onPressed: () => _confirmDelete(p),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+              ),
+            ],
           );
         },
       ),
