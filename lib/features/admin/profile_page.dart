@@ -51,108 +51,6 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  void _openEditDialog() {
-    if (_profile == null) return;
-    final usernameCtrl = TextEditingController(text: _profile!.username);
-    final emailCtrl = TextEditingController(text: _profile!.email);
-    final currentPwCtrl = TextEditingController();
-    final newPwCtrl = TextEditingController();
-    bool saving = false;
-
-    showDialog(
-      context: context,
-      builder: (_) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          title: const Text("Edit Profil"),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(
-                  controller: usernameCtrl,
-                  decoration: const InputDecoration(labelText: "Username"),
-                ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: emailCtrl,
-                  decoration: const InputDecoration(labelText: "Email"),
-                  keyboardType: TextInputType.emailAddress,
-                ),
-                const SizedBox(height: 16),
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    "Ganti Password (opsional)",
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 13,
-                      color: Colors.grey,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                TextField(
-                  controller: currentPwCtrl,
-                  decoration: const InputDecoration(
-                    labelText: "Password Saat Ini",
-                  ),
-                  obscureText: true,
-                ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: newPwCtrl,
-                  decoration: const InputDecoration(
-                    labelText: "Password Baru (min 8 karakter)",
-                  ),
-                  obscureText: true,
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: saving ? null : () => Navigator.pop(context),
-              child: const Text("Batal"),
-            ),
-            TextButton(
-              onPressed: saving
-                  ? null
-                  : () async {
-                      setDialogState(() => saving = true);
-                      try {
-                        await ProfileService.updateProfile(
-                          username: usernameCtrl.text,
-                          email: emailCtrl.text,
-                          currentPassword: currentPwCtrl.text.isEmpty
-                              ? null
-                              : currentPwCtrl.text,
-                          password: newPwCtrl.text.isEmpty
-                              ? null
-                              : newPwCtrl.text,
-                        );
-                        if (!context.mounted) return;
-                        Navigator.pop(context);
-                        _showSnackBar("Profil berhasil diperbarui");
-                        _load();
-                      } catch (e) {
-                        setDialogState(() => saving = false);
-                        _showSnackBar("Gagal update: $e", isError: true);
-                      }
-                    },
-              child: saving
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Text("Simpan"),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Future<void> _logout() async {
     final confirm = await showDialog<bool>(
       context: context,
@@ -310,23 +208,6 @@ class _ProfilePageState extends State<ProfilePage> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               children: [
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    onPressed: _openEditDialog,
-                    icon: const Icon(Icons.edit),
-                    label: const Text("Edit Profil"),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.orange,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton.icon(

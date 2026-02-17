@@ -4,6 +4,9 @@ class Profile {
   final String email;
   final String role;
   final int productsCreated;
+  final int totalDeliveries;
+  final String totalEarnings;
+  final int totalOrders;
   final String createdAt;
   final String updatedAt;
 
@@ -13,6 +16,9 @@ class Profile {
     required this.email,
     required this.role,
     required this.productsCreated,
+    required this.totalDeliveries,
+    required this.totalEarnings,
+    required this.totalOrders,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -24,6 +30,9 @@ class Profile {
       email: json['email'],
       role: json['role'],
       productsCreated: json['products_created'] ?? 0,
+      totalDeliveries: json['total_deliveries'] ?? 0,
+      totalEarnings: json['total_earnings']?.toString() ?? '0',
+      totalOrders: json['total_orders'] ?? 0,
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
     );

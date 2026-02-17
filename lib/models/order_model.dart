@@ -15,6 +15,7 @@ class Order {
   final String updatedAt;
   final OrderUser? user;
   final OrderUser? jastiper;
+  final List<OrderItem>? items;
 
   Order({
     required this.id,
@@ -33,27 +34,31 @@ class Order {
     required this.updatedAt,
     this.user,
     this.jastiper,
+    this.items,
   });
 
   factory Order.fromJson(Map<String, dynamic> json) {
     return Order(
       id: json['id'],
-      orderCode: json['order_code'],
+      orderCode: json['order_code'] ?? '',
       userId: json['user_id'],
       jastiperId: json['jastiper_id'],
-      totalAmount: json['total_amount'],
-      status: json['status'],
+      totalAmount: json['total_amount']?.toString() ?? '0',
+      status: json['status'] ?? '',
       deliveryAddress: json['delivery_address'] ?? '',
       notes: json['notes'],
-      jastiperCommission: json['jastiper_commission'],
+      jastiperCommission: json['jastiper_commission']?.toString(),
       acceptedAt: json['accepted_at'],
       deliveredAt: json['delivered_at'],
       completedAt: json['completed_at'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'] ?? '',
       user: json['user'] != null ? OrderUser.fromJson(json['user']) : null,
       jastiper: json['jastiper'] != null
           ? OrderUser.fromJson(json['jastiper'])
+          : null,
+      items: json['items'] != null
+          ? (json['items'] as List).map((e) => OrderItem.fromJson(e)).toList()
           : null,
     );
   }
@@ -70,7 +75,7 @@ class OrderUser {
   factory OrderUser.fromJson(Map<String, dynamic> json) {
     return OrderUser(
       id: json['id'],
-      username: json['username'],
+      username: json['username'] ?? '',
       email: json['email'],
       role: json['role'],
     );
@@ -113,16 +118,16 @@ class OrderDetail {
   factory OrderDetail.fromJson(Map<String, dynamic> json) {
     return OrderDetail(
       id: json['id'],
-      orderCode: json['order_code'],
-      totalAmount: json['total_amount'],
-      status: json['status'],
+      orderCode: json['order_code'] ?? '',
+      totalAmount: json['total_amount']?.toString() ?? '0',
+      status: json['status'] ?? '',
       deliveryAddress: json['delivery_address'] ?? '',
       notes: json['notes'],
-      jastiperCommission: json['jastiper_commission'],
+      jastiperCommission: json['jastiper_commission']?.toString(),
       acceptedAt: json['accepted_at'],
       deliveredAt: json['delivered_at'],
       completedAt: json['completed_at'],
-      createdAt: json['created_at'],
+      createdAt: json['created_at'] ?? '',
       items: (json['items'] as List).map((e) => OrderItem.fromJson(e)).toList(),
       user: OrderUser.fromJson(json['user']),
       jastiper: json['jastiper'] != null
@@ -151,8 +156,8 @@ class OrderItem {
     return OrderItem(
       id: json['id'],
       quantity: json['quantity'],
-      priceAtTime: json['price_at_time'],
-      subtotal: json['subtotal'],
+      priceAtTime: json['price_at_time']?.toString() ?? '0',
+      subtotal: json['subtotal']?.toString() ?? '0',
       product: OrderProduct.fromJson(json['product']),
     );
   }
@@ -176,9 +181,9 @@ class OrderProduct {
   factory OrderProduct.fromJson(Map<String, dynamic> json) {
     return OrderProduct(
       id: json['id'],
-      name: json['name'],
+      name: json['name'] ?? '',
       description: json['description'] ?? '',
-      price: json['price'],
+      price: json['price']?.toString() ?? '0',
       imageUrl: json['image_url'],
     );
   }
